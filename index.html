@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Calculator</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 class="sleek-shadow">Simple & Advance Geometric Matrix Calculator</h1>
+
+        <!-- Dimensions Control Panel -->
+        <div class="panel">
+            <h2>1. Set Matrix Dimensions (A & B)</h2>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="setDimensions(2, 2, 2, 2)">2x2 | 2x2</button>
+                <button class="btn btn-primary" onclick="setDimensions(3, 3, 3, 3)">3x3 | 3x3</button>
+                <button class="btn btn-primary" onclick="setDimensions(2, 3, 3, 2)">2x3 | 3x2 (A*B)</button>
+                <button class="btn btn-primary" onclick="setDimensions(3, 2, 3, 2)">3x2 | 3x2 (Add/Sub)</button>
+            </div>
+            <p>Matrix A: <span id="dimA" class="dim-output">2x2</span>, Matrix B: <span id="dimB"
+                    class="dim-output">2x2</span></p>
+        </div>
+
+        <!-- Matrix Input Area -->
+        <div class="panel matrix-section">
+            <h2>2. Input Matrices</h2>
+            <div class="matrix-inputs">
+                <div class="matrix-box">
+                    <h3>Matrix A</h3>
+                    <!-- Scalar Input Field -->
+                    <div class="scalar-input-group">
+                        <label for="scalarA">Scalar $\alpha$ (for $\alpha$A):</label>
+                        <input type="number" id="scalarA" value="2" step="any" min="-100" max="100">
+                    </div>
+                    <!-- Power Input Field -->
+                    <div class="scalar-input-group">
+                        <label for="matrixPowerK">Power $k$ (for $A^k$, integer only):</label>
+                        <input type="number" id="matrixPowerK" value="2" step="1" min="-10" max="10">
+                    </div>
+                    <!-- Matrix Input Grid -->
+                    <div id="matrixA-input" class="matrix-grid"></div>
+                </div>
+                <div class="matrix-box">
+                    <h3>Matrix B</h3>
+                    <div id="matrixB-input" class="matrix-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Operation Controls -->
+        <div class="panel">
+            <h2>3. Select Operation</h2>
+            <div class="btn-group">
+                <!-- Standard Operations -->
+                <button class="btn" onclick="performOperation('add')">A + B</button>
+                <button class="btn" onclick="performOperation('subtract')">A - B</button>
+                <button class="btn" onclick="performOperation('multiply')">A * B</button>
+                <button class="btn" onclick="performOperation('scalarMultiply')">Scalar Multiply ($\alpha$A)</button>
+                <button class="btn" onclick="performOperation('transpose')">Transpose (Aᵀ)</button>
+                <button class="btn" onclick="performOperation('inverse')">Inverse (A⁻¹)</button>
+                <button class="btn" onclick="performOperation('determinant')">Determinant (|A|)</button>
+                <button class="btn" onclick="performOperation('trace')">Trace (Tr(A))</button>
+                <button class="btn" onclick="performOperation('matrixPower')">Matrix Power (Aᵏ)</button>
+                <button class="btn" onclick="performOperation('adjugate')">Adjugate ($\text{adj}(A)$)</button>
+
+                <!-- NEW FUNCTIONS -->
+                <button class="btn btn-primary" onclick="performOperation('hadamard')">Hadamard Product ($A \odot
+                    B$)</button>
+                <button class="btn btn-primary" onclick="performOperation('kronecker')">Kronecker Product ($A \otimes
+                    B$)</button>
+                <button class="btn btn-primary" onclick="performOperation('negate')">Matrix Negation ($-A$)</button>
+                <button class="btn btn-primary" onclick="performOperation('identity')">Identity Matrix ($I_n$)</button>
+                <button class="btn btn-primary" onclick="performOperation('diagonal')">Diagonal Matrix ($D$ from
+                    $A$)</button>
+                <button class="btn btn-primary" onclick="performOperation('lowerTriangular')">Lower Triangular ($L$ from
+                    $A$)</button>
+                <button class="btn btn-primary" onclick="performOperation('frobeniusNorm')">Frobenius Norm
+                    ($||A||_F$)</button>
+            </div>
+        </div>
+
+        <!-- Result Output -->
+        <div class="panel">
+            <h2>4. Result Console</h2>
+            <div id="result-output" class="panel geometric-border">
+                <h3>Current Result (Matrix C)</h3>
+                <div id="result-content">
+                    <p>Select an operation to see the result here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.mjs"></script>
+
+</body>
+
+</html>
